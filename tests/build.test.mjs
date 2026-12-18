@@ -7,9 +7,11 @@ import { readFileSync, writeFileSync, mkdtempSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import http from 'node:http';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));   // works on Windows too
 const realData = JSON.parse(readFileSync(join(ROOT, 'data/site.json'), 'utf8'));
+realData.rating.autoUpdateFrom = '';   // the tests must not depend on Setmore being reachable
 const PAGES = ['index.html', 'prices.html', 'work.html', 'visit.html', 'privacy.html', '404.html'];
 
 // Runs "node build.mjs" with a data file and a pretend "today".
@@ -127,6 +129,43 @@ test('a broken data file stops the build with a clear message', () => {
   assert.equal(result.ok, false);
   assert.match(result.output, /hours\.Tue/);
   assert.deepEqual(result.files, []);
+});
+
+test('the rating comes from the Setmore page; if that fails, the one in site.json is used', async () => {
+  const server = http.createServer((req, res) => {
+    if (req.url === '/shop') {
+      res.end('<script type="application/ld+json">{"aggregateRating":{"ratingValue":4.9,"reviewCount":321}}</script>');
+    } else if (req.url === '/no-rating') {
+      res.end('<p>Maintenance</p>');
+    } else { res.statusCode = 500; res.end(); }
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const { execFile } = await import('node:child_process');
+  const runBuild = url => new Promise(resolve => {
+    const dir = mkdtempSync(join(tmpdir(), 'afras-rating-'));
+    const dataFile = join(dir, 'site.json');
+    const rating = { ...realData.rating, score: '4.0', count: 7, autoUpdateFrom: url };
+    writeFileSync(dataFile, JSON.stringify({ ...realData, rating }));
+    execFile(process.execPath, ['build.mjs'], {
+      cwd: ROOT, env: { ...process.env, SITE_DATA: dataFile, BUILD_TODAY: '2026-12-20', OUT_DIR: join(dir, 'out') },
+    }, (error, stdout, stderr) => {
+      assert.ok(!error, stdout + stderr);
+      resolve({ output: stdout, index: readFileSync(join(dir, 'out', 'index.html'), 'utf8') });
+    });
+  });
+  try {
+    const good = await runBuild(base + '/shop');
+    assert.match(good.index, /Βαθμολογία 4\.9 στα 5 από 321 κριτικές/);
+    assert.match(good.index, /checked 20\/12\/2026/);
+    for (const path of ['/no-rating', '/error']) {
+      const bad = await runBuild(base + path);
+      assert.match(bad.output, /::warning::The current rating could not be read/);
+      assert.match(bad.index, /Βαθμολογία 4\.0 στα 5 από 7 κριτικές/);
+    }
+  } finally {
+    server.close();
+  }
 });
 
 test('holidays from a Google Sheet (CSV) are added; a missing sheet stops the build', async () => {

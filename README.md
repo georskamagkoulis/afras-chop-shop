@@ -2,7 +2,7 @@
 
 Static website for Afra's Chop Shop, Λαμία. Live at https://georskamagkoulis.github.io/afras-chop-shop/
 
-## To change the hours/rating/prices
+## To change the hours/prices
 
 1. Edit `data/site.json` (on your computer, or on github.com with the pencil icon, even from a phone).
 2. Commit and push to `main`.
@@ -15,6 +15,15 @@ If something in the file is wrong (a missing comma, a time like "9-14"), the Act
 in the **Actions** tab and the live site stays as it was. Fix the file and push again.
 
 To preview on your computer first: `npm run build`, then open `index.html` in a browser.
+
+## The rating updates itself
+
+Every build (each push and every hour) reads the current score and number of reviews from the shop's
+Setmore page, the address in `rating.autoUpdateFrom` in `data/site.json`. Nothing to do by hand.
+
+If Setmore cannot be reached or changes its page, the site is still published, with the `score` and
+`count` written in `data/site.json`, and the Action shows a yellow warning. To write the rating by
+hand instead, set `autoUpdateFrom` to `""`.
 
 ## Holidays and special hours
 

@@ -30,9 +30,10 @@
 
   "rating": {
     "score": "5.0",
-    "count": 47,
+    "count": 48,
     "source": "Setmore",
-    "checked": "17/11/2026"
+    "checked": "18/12/2026",
+    "autoUpdateFrom": "https://afraschopshop.setmore.com"
   },
 
   "prices": {

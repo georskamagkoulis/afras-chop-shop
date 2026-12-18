@@ -12,8 +12,8 @@ on:
   pull_request:          # on PRs: test and build only (catches mistakes before merging)
   workflow_dispatch:     # "Run workflow" button in the Actions tab
   schedule:
-    # Every hour (at minute 17): picks up holidays added to the Google Sheet, and removes
-    # holidays that have ended. GitHub may run it a few minutes late; that is fine here.
+    # Every hour (at minute 17): picks up new Setmore reviews and holidays added to the Google
+    # Sheet, and removes holidays that have ended. GitHub may run it a few minutes late; that is fine here.
     # Note: GitHub pauses scheduled runs if the repo has no activity for 60 days (it emails you).
     - cron: '17 * * * *'
 

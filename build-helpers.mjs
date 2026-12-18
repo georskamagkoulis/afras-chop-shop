@@ -122,6 +122,26 @@ export function parseCsv(text) {
   return rows;
 }
 
+// Finds the rating in the HTML of the shop's Setmore page. Setmore writes it there for Google, as
+// JSON-LD: "aggregateRating": { "ratingValue": 5, "reviewCount": 48 }.
+// Returns { score: "5.0", count: 48 }, or null if there is no sensible rating in the page.
+export function ratingFromHtml(html) {
+  for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let data;
+    try { data = JSON.parse(m[1]); } catch { continue; }
+    for (const item of [data].flat()) {
+      const rating = item?.aggregateRating;
+      if (!rating) continue;
+      const score = Number(rating.ratingValue);
+      const count = Number(rating.reviewCount);
+      if (score >= 1 && score <= 5 && Number.isInteger(count) && count > 0) {
+        return { score: score.toFixed(1), count };
+      }
+    }
+  }
+  return null;
+}
+
 // Turns the rows of the holiday sheet into closures like the ones in site.json.
 // Columns: Από | Έως | Σημείωση | Ώρες. The first row is the header and is skipped.
 // "Ώρες" empty = closed; otherwise e.g. "09:00-14:00" or "09:00-14:00, 17:00-20:00".
