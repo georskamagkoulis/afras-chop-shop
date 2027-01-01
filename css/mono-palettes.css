@@ -66,3 +66,8 @@ html[data-palette="e"] .notfound {
   --accent-press: #333333;
   --accent-contrast: #FFFFFF;
 }
+
+/* Γραμμές ανάμεσα σε Τιμές / Δουλειά / Επίσκεψη (αρχική και μενού κινητού): έντονες, όσο και τα γράμματα */
+html[data-palette="e"] .index-list,
+html[data-palette="e"] .index-link,
+html[data-palette="e"] .menu__list li + li { border-color: var(--fg); }
