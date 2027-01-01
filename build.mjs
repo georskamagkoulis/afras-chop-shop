@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { createHash } from 'node:crypto';
 import {
   DAYS, escapeHtml, formatInterval, checkInterval, normalizeDate, addDays, athensToday,
-  formatDateRange, parseCsv, closuresFromSheetRows,
+  formatDateRange, parseCsv, closuresFromSheetRows, ratingFromHtml,
 } from './build-helpers.mjs';
 
 const DATA_FILE = process.env.SITE_DATA || 'data/site.json';
@@ -88,6 +88,26 @@ closures = closures.map((c, i) => {
 // Only holidays that have not ended yet matter. Sorted by start date.
 closures = closures.filter(c => c.to >= TODAY).sort((a, b) => (a.from < b.from ? -1 : 1));
 
+// The rating: read the current one from the shop's Setmore page (rating.autoUpdateFrom).
+// If that does not work, the build goes on with the score and count written in site.json:
+// a slightly old rating is no reason to stop, for example, a change of hours from going live.
+const ratingUrl = site.rating.autoUpdateFrom || '';
+if (ratingUrl !== '') {
+  try {
+    const response = await fetch(ratingUrl, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error('the server answered ' + response.status);
+    const current = ratingFromHtml(await response.text());
+    if (!current) throw new Error('no rating found in the page');
+    const [y, m, d] = TODAY.split('-');
+    Object.assign(site.rating, current, { checked: d + '/' + m + '/' + y });
+    console.log('Rating from ' + ratingUrl + ': ' + current.score + ' from ' + current.count + ' reviews');
+  } catch (error) {
+    // "::warning::" makes GitHub show this as a yellow warning on the Action's page.
+    console.log('::warning::The current rating could not be read from ' + ratingUrl + ' (' + error.message +
+      '). Using the one in ' + DATA_FILE + ': ' + site.rating.score + ' from ' + site.rating.count + ' reviews.');
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Step 2: build the "values" table: placeholder name -> text to put in the page.
 // ---------------------------------------------------------------------------
@@ -118,6 +138,9 @@ values['phone.tel'] = site.phoneCountryCode + phoneDigits;                 // +3
 values['phone.international'] = site.phoneCountryCode + ' ' + site.phone;  // +30 2231 602268
 const a = site.address;
 values['address.mapsQuery'] = encodeURIComponent(a.street + ', ' + a.postalCode + ' ' + a.city);
+
+// The year in the footer (© 2027). It changes by itself, because the site is rebuilt every hour.
+values['year'] = TODAY.slice(0, 4);
 
 // Website address. It must end with "/" so we can stick page names after it.
 if (!site.website.url.endsWith('/')) fail(DATA_FILE + ': website.url must end with "/"');

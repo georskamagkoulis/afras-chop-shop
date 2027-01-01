@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   normalizeDate, addDays, weekdayIndex, formatDateRange, parseCsv, closuresFromSheetRows, checkInterval,
+  ratingFromHtml,
 } from '../build-helpers.mjs';
 
 test('normalizeDate accepts both date styles and rejects impossible dates', () => {
@@ -13,6 +14,17 @@ test('normalizeDate accepts both date styles and rejects impossible dates', () =
   assert.equal(normalizeDate('31/02/2026'), null);   // there is no 31 February
   assert.equal(normalizeDate('αύριο'), null);
   assert.equal(normalizeDate(''), null);
+});
+
+test('ratingFromHtml reads the JSON-LD rating and rejects anything odd', () => {
+  const page = rating => '<script type="application/ld+json">{"@type":"Organization"}</script>' +
+    '<script id="x" type="application/ld+json">' + JSON.stringify({ aggregateRating: rating }) + '</script>';
+  assert.deepEqual(ratingFromHtml(page({ ratingValue: 5, reviewCount: 48 })), { score: '5.0', count: 48 });
+  assert.deepEqual(ratingFromHtml(page({ ratingValue: '4.87', reviewCount: '120' })), { score: '4.9', count: 120 });
+  assert.equal(ratingFromHtml(page({ ratingValue: 0, reviewCount: 0 })), null);
+  assert.equal(ratingFromHtml(page({ ratingValue: 5 })), null);
+  assert.equal(ratingFromHtml('<script type="application/ld+json">{broken</script>'), null);
+  assert.equal(ratingFromHtml('<p>Maintenance</p>'), null);
 });
 
 test('addDays and weekdayIndex work across months and years', () => {
