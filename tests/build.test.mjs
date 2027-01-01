@@ -64,6 +64,13 @@ test('the real data builds every page, with no placeholders left', () => {
   assert.ok(jsonLd(result.read('index.html')).openingHoursSpecification.length > 0);
 });
 
+test('the footer shows the current year', () => {
+  const result = build(realData, '2027-01-01');
+  for (const file of PAGES.filter(f => f !== '404.html')) {   // the 404 page has no footer
+    assert.match(result.read(file), /© 2027 Afra/, file);
+  }
+});
+
 test('meta descriptions show the same hours as the table on visit.html', () => {
   const result = build(realData);
   const visit = result.read('visit.html');

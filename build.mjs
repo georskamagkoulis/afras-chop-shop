@@ -139,6 +139,9 @@ values['phone.international'] = site.phoneCountryCode + ' ' + site.phone;  // +3
 const a = site.address;
 values['address.mapsQuery'] = encodeURIComponent(a.street + ', ' + a.postalCode + ' ' + a.city);
 
+// The year in the footer (© 2027). It changes by itself, because the site is rebuilt every hour.
+values['year'] = TODAY.slice(0, 4);
+
 // Website address. It must end with "/" so we can stick page names after it.
 if (!site.website.url.endsWith('/')) fail(DATA_FILE + ': website.url must end with "/"');
 values['website.path'] = new URL(site.website.url).pathname;          // "/afras-chop-shop/"
