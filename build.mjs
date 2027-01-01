@@ -155,6 +155,7 @@ function fingerprint(path) {
   return path + '?v=' + hash.slice(0, 8);
 }
 values['asset.css'] = fingerprint('css/main.css');
+values['asset.paletteCss'] = fingerprint('css/mono-palettes.css');   // black and white colours, loaded after main.css
 values['asset.js'] = fingerprint('js/main.js');
 values['asset.hoursJs'] = fingerprint('js/hours.js');
 

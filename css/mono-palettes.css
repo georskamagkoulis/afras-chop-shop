@@ -1,0 +1,68 @@
+/* Afra's Chop Shop: ασπρόμαυρη παλέτα "e"
+   Λευκό site, σκούρο hero στην αρχική, μαύρο τμήμα «Κλείσε ώρα».
+   Φορτώνεται ΜΕΤΑ το main.css. Ενεργοποιείται με <html lang="el" data-palette="e">. */
+
+/* ---------- Κοινά: φεύγει το χρυσό και οι μπεζ/καφέ τόνοι ---------- */
+html[data-palette] {
+  --paper: #FFFFFF;
+  --ink: #0A0A0A;
+  --charcoal: #0A0A0A;
+  --surface: #171717;
+  --muted: #595959;
+  --hairline: #D9D9D9;
+  --ink-muted: #A6A6A6;
+  --ink-hairline: #2B2B2B;
+  --accent: #FFFFFF;
+  --accent-press: #D0D0D0;
+  --accent-contrast: #0A0A0A;
+}
+html[data-palette] .hero__bg::after { background: rgb(0 0 0 / 0.64); }
+html[data-palette] .pole__stripes { --accent: #8C8C8C; }
+
+/* ---------- E: λευκό με σκούρο hero (μαύρα: hero + band) ---------- */
+/* Τα χρώματα αντιστρέφονται: ό,τι ήταν σκούρο φόντο γίνεται λευκό */
+html[data-palette="e"] body.is-dark {
+  --paper: #0A0A0A;
+  --ink: #FFFFFF;
+  --charcoal: #FFFFFF;
+  --surface: #EDEDED;
+  --muted: #595959;
+  --ink-muted: #595959;
+  --ink-hairline: #D9D9D9;
+  --accent: #0A0A0A;
+  --accent-press: #333333;
+  --accent-contrast: #FFFFFF;
+}
+html[data-palette="e"] .rating.theme-ink { --bg: #F4F4F4; }
+html[data-palette="e"] body.is-dark .logo { filter: invert(1); }
+
+/* Το κουμπί μέσα στο band: λευκό, γιατί το band είναι μαύρο */
+html[data-palette="e"] .btn--invert {
+  --stripe-a: #FFFFFF;
+  --stripe-b: #D0D0D0;
+  background: #FFFFFF;
+  color: #0A0A0A;
+}
+
+/* Το hero της αρχικής και το μενού πάνω του μένουν σκούρα */
+html[data-palette="e"] .hero--cover,
+html[data-palette="e"] body.is-dark:has(.hero--cover) .site-header {
+  --paper: #FFFFFF;
+  --ink: #0A0A0A;
+  --ink-muted: #A6A6A6;
+  --ink-hairline: #2B2B2B;
+  --accent: #FFFFFF;
+  --accent-press: #D0D0D0;
+  --accent-contrast: #0A0A0A;
+}
+html[data-palette="e"] body.is-dark:has(.hero--cover) .site-header .logo { filter: none; }
+
+/* Ωράριο: το «Κλειστά» της σημερινής μέρας, ανοιχτό γκρι για να διαβάζεται πάνω στη μαύρη γραμμή */
+html[data-palette="e"] .hours__table .is-today.is-closed td { color: #A6A6A6; }
+
+/* 404: μαύρο κουμπί, γιατί η σελίδα είναι λευκή */
+html[data-palette="e"] .notfound {
+  --accent: #0A0A0A;
+  --accent-press: #333333;
+  --accent-contrast: #FFFFFF;
+}
