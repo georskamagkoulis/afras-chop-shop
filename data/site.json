@@ -37,9 +37,9 @@
   },
 
   "prices": {
-    "haircut": { "name": "Κούρεμα",              "minutes": 30, "price": 9 },
-    "beard":   { "name": "Περιποίηση γενειάδας", "minutes": 15, "price": 5 },
-    "combo":   { "name": "Κούρεμα + γενειάδα",   "minutes": 40, "price": 12 }
+    "haircut": { "name": "Κούρεμα",              "minutes": 30, "price": 9,  "description": "Skin fade ή taper, καθαρό γύρω γύρω." },
+    "beard":   { "name": "Περιποίηση γενειάδας", "minutes": 15, "price": 5,  "description": "Σχήμα και καθαρές γραμμές στο γένι." },
+    "combo":   { "name": "Κούρεμα + γενειάδα",   "minutes": 40, "price": 12, "description": "Μαλλί και γένι μαζί, σε ένα ραντεβού." }
   },
 
   "analytics": {

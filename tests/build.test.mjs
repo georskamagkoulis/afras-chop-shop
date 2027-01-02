@@ -131,6 +131,24 @@ test('a holiday that ends before it starts stops the build, and nothing is writt
   assert.deepEqual(result.files, []);
 });
 
+test('prices.html has one card per service, with name, price, minutes and description', () => {
+  const html = build(realData).read('prices.html');
+  const services = Object.values(realData.prices);
+  assert.equal(html.split('<li class="service">').length - 1, services.length);
+  for (const s of services) {
+    for (const text of [s.name, s.price + '&nbsp;€', s.minutes + ' λεπτά', s.description]) {
+      assert.ok(html.includes('>' + text + '<'), text + ' is missing');
+    }
+  }
+});
+
+test('a service without a description stops the build', () => {
+  const haircut = { ...realData.prices.haircut, description: '' };
+  const result = build({ ...realData, prices: { ...realData.prices, haircut } });
+  assert.equal(result.ok, false);
+  assert.match(result.output, /prices\.haircut needs a short "description"/);
+});
+
 test('a broken data file stops the build with a clear message', () => {
   const result = build({ ...realData, hours: { ...realData.hours, Tue: ['9-14'] } });
   assert.equal(result.ok, false);

@@ -309,26 +309,27 @@ values['hours.specialJsonld'] = specialJson.length === 0 ? '' :
 // 2e. Prices.
 let lowest = Infinity;
 let highest = -Infinity;
-let boardRows = [];
+let priceCards = [];
 let offersJson = [];
 for (const id of Object.keys(site.prices)) {
   const item = site.prices[id];
   if (typeof item.price !== 'number' || typeof item.minutes !== 'number') {
     fail(DATA_FILE + ': prices.' + id + ' needs a numeric "price" and "minutes"');
   }
+  if (typeof item.description !== 'string' || item.description.trim() === '') {
+    fail(DATA_FILE + ': prices.' + id + ' needs a short "description"');
+  }
   lowest = Math.min(lowest, item.price);
   highest = Math.max(highest, item.price);
 
-  // One row of the price board on prices.html.
-  // The duration is shown as 30' and read out to screen readers as "30 λεπτά".
-  boardRows.push(
-    '            <li class="board__row">\n' +
-    '              <span class="board__name">' + escapeHtml(item.name) + '</span>\n' +
-    '              <span class="label board__dur"><span aria-hidden="true">' + item.minutes + '\'</span>' +
-                     '<span class="visually-hidden">' + item.minutes + ' λεπτά</span></span>\n' +
-    '              <span class="board__lead" aria-hidden="true"></span>\n' +
-    '              <span class="display board__price">' + item.price + '&nbsp;€</span>\n' +
-    '            </li>');
+  // One card on prices.html.
+  priceCards.push(
+    '          <li class="service">\n' +
+    '            <h2 class="service__name">' + escapeHtml(item.name) + '</h2>\n' +
+    '            <p class="service__price">' + item.price + '&nbsp;€</p>\n' +
+    '            <p class="service__dur">' + item.minutes + ' λεπτά</p>\n' +
+    '            <p class="service__text">' + escapeHtml(item.description) + '</p>\n' +
+    '          </li>');
 
   // One offer in the JSON-LD.
   offersJson.push('        { "@type": "Offer", "price": "' + item.price + '", "priceCurrency": "EUR", '
@@ -336,7 +337,7 @@ for (const id of Object.keys(site.prices)) {
 }
 values['prices.min'] = String(lowest);
 values['prices.max'] = String(highest);
-values['prices.board'] = boardRows.join('\n');
+values['prices.cards'] = priceCards.join('\n');
 values['prices.jsonld'] = offersJson.join(',\n');
 
 // ---------------------------------------------------------------------------
