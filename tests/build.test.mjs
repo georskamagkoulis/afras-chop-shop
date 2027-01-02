@@ -142,6 +142,19 @@ test('prices.html has one card per service, with name, price, minutes and descri
   }
 });
 
+test('work.html: every slide photo exists and has alt text, and both arrows are there', () => {
+  const html = build(realData).read('work.html');
+  const photos = [...html.matchAll(/<img class="photo slide__img" src="([^"]+)"[^>]* alt="([^"]*)"/g)];
+  assert.equal(photos.length, html.split('<li class="slide">').length - 1);
+  assert.ok(photos.length > 1);
+  for (const [, src, alt] of photos) {
+    assert.ok(readFileSync(join(ROOT, src)).length > 0);
+    assert.ok(alt, src + ' has no alt text');
+  }
+  assert.match(html, /data-slides-prev/);
+  assert.match(html, /data-slides-next/);
+});
+
 test('a service without a description stops the build', () => {
   const haircut = { ...realData.prices.haircut, description: '' };
   const result = build({ ...realData, prices: { ...realData.prices, haircut } });

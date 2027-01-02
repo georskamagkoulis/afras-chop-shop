@@ -107,3 +107,40 @@ html[data-palette="e"] .menu__list li + li { border-color: var(--fg); }
   .service__price { font-size: 2.5rem; }
   .service__dur, .service__text { font-size: var(--step-1); }
 }
+
+/* ---------- Slides (Δουλειά): 1 φωτογραφία στο κινητό, 2 στο tablet, 3 στον υπολογιστή ---------- */
+.slides { --per: 1; --gap: var(--space-4); position: relative; }
+.slides__track {
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slides__track::-webkit-scrollbar { display: none; }
+.slides__track:focus-visible { outline-offset: -3px; }
+.slide { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); scroll-snap-align: start; }
+.slide__img { aspect-ratio: 3 / 4; }
+.slide__cap { min-height: 3rem; padding-top: var(--space-3); font-weight: 700; line-height: var(--lh-tight); }
+.slide__cap .label { margin-right: var(--space-2); color: var(--fg-muted); }
+.slides__btn {
+  position: absolute;
+  top: calc(50% - 3rem);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 3px solid #0A0A0A;
+  background: #FFFFFF;
+  color: #0A0A0A;
+  cursor: pointer;
+}
+.slides__btn:hover { background: #0A0A0A; color: #FFFFFF; }
+.slides__btn--prev { left: var(--space-3); }
+.slides__btn--prev .icon { transform: scaleX(-1); }
+.slides__btn--next { right: var(--space-3); }
+@media (min-width: 37.5em) { .slides { --per: 2; } }
+@media (min-width: 56.25em) { .slides { --per: 3; --gap: var(--space-6); } }
+@media (prefers-reduced-motion: no-preference) { .slides__track { scroll-behavior: smooth; } }
