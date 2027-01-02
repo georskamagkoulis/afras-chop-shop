@@ -192,6 +192,27 @@
     }
   }
 
+  /* 6. Work page slides. The strip scrolls by itself (finger, trackpad, arrow keys);
+        this shows the two arrow buttons. After the last photo, "next" goes back to the first. */
+  var slides = document.querySelector('[data-slides]');
+  if (slides) {
+    var track = slides.querySelector('[data-slides-track]');
+    var move = function (direction) {
+      var items = track.children;
+      var step = items[1].offsetLeft - items[0].offsetLeft;
+      var end = track.scrollWidth - track.clientWidth;
+      var target = (Math.round(track.scrollLeft / step) + direction) * step;
+      if (direction > 0 && track.scrollLeft >= end - 2) target = 0;
+      if (direction < 0 && track.scrollLeft <= 2) target = end;
+      track.scrollTo(target, 0);   // smooth or instant: css (.slides__track)
+    };
+    [['prev', -1], ['next', 1]].forEach(function (b) {
+      var button = slides.querySelector('[data-slides-' + b[0] + ']');
+      button.hidden = false;
+      button.addEventListener('click', function () { move(b[1]); });
+    });
+  }
+
   /* 5. Visitor statistics (GoatCounter, no cookies). Only runs when the page has
         <meta name="goatcounter" content="...">, which build.mjs adds once
         analytics.goatcounterCode is set in data/site.json. Each count is a tiny image
