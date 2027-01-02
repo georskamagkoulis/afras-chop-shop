@@ -108,27 +108,6 @@
       else window.addEventListener('load', start);
     }
   }
-  (() => {
-  const clipper = document.getElementById('clipper');
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!clipper || !canHover) return;
- 
-  document.addEventListener('mousemove', (e) => {
- document.documentElement.classList.add('has-clipper');
-  clipper.style.transform =
-    `translate(${e.clientX - 9}px, ${e.clientY}px) rotate(20deg)`;
-  clipper.classList.add('is-visible');
-});
-
-  document.addEventListener('mouseover', (e) => {
-    clipper.classList.toggle('is-hidden', !!e.target.closest('a, button'));
-  });
-
-  document.addEventListener('mouseleave', () => clipper.classList.remove('is-visible'));
-  document.addEventListener('mousedown',  () => clipper.classList.add('is-buzzing'));
-  document.addEventListener('mouseup',    () => clipper.classList.remove('is-buzzing'));
-})();
   /* 4. "Ανοιχτά · κλείνει στις 14:00" / "Κλειστά · ανοίγει αύριο στις 09:00", and the holiday notice.
         The hours come from data/site.json (build.mjs puts them in data-open-status="...").
         The calculation itself is in js/hours.js (openStatus), so the tests can check it.
