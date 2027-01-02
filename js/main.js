@@ -186,6 +186,12 @@
       button.hidden = false;
       button.addEventListener('click', function () { move(b[1]); });
     });
+    // Once the page is ready, get the rest of the photos too, so the next slide is never empty.
+    var loadAll = function () {
+      Array.prototype.forEach.call(track.querySelectorAll('img[loading="lazy"]'), function (img) { img.loading = 'eager'; });
+    };
+    if (document.readyState === 'complete') loadAll();
+    else window.addEventListener('load', loadAll);
   }
 
   /* 5. Visitor statistics (GoatCounter, no cookies). Only runs when the page has
