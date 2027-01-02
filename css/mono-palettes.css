@@ -71,3 +71,39 @@ html[data-palette="e"] .notfound {
 html[data-palette="e"] .index-list,
 html[data-palette="e"] .index-link,
 html[data-palette="e"] .menu__list li + li { border-color: var(--fg); }
+
+/* ---------- Κάρτες υπηρεσιών (Τιμές): 3 στήλες, στο κινητό η μία κάτω από την άλλη ---------- */
+.services { display: grid; gap: var(--space-4); }
+.service {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-6) 1.25rem;
+  border: 3px solid var(--fg);
+}
+.service__name { font-size: var(--step-1); font-weight: 700; line-height: var(--lh-tight); }
+.service__price {
+  font-family: var(--font-text);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.service__dur, .service__text { grid-column: 1 / -1; }
+.service__dur { margin-top: var(--space-4); font-size: var(--step-0); font-weight: 700; letter-spacing: 0; text-transform: none; }
+.service__text { margin-top: var(--space-1); }
+@media (min-width: 37.5em) {
+  .services { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .service { aspect-ratio: 3 / 4; grid-template-rows: auto 1fr auto; padding-block: var(--space-6); }
+  .service__dur { align-self: end; }
+  .board__cta { display: inline-flex; width: auto; padding-inline: var(--space-8); }
+}
+@media (min-width: 56.25em) {
+  .services { gap: var(--space-6); }
+  .service { aspect-ratio: 4 / 5; padding: var(--space-6); }
+  .service__name { font-size: 1.5rem; }
+  .service__price { font-size: 2.5rem; }
+  .service__dur, .service__text { font-size: var(--step-1); }
+}
