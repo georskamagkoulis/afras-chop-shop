@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src {{csp.imgSrc}}; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src {{csp.imgSrc}}; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Afra's Chop Shop | Νέα Μαγνησία, Λαμία</title>
-  <meta name="description" content="Κάτι παραπάνω από ένα απλό κούρεμα. Κουρείο στη {{address.street}}, {{address.city}}. Κούρεμα {{prices.haircut.price}} €. {{hours.summary}}.">
+  <title>Barber Shop &amp; Κουρείο στη Λαμία | Afra's Chop Shop</title>
+  <meta name="description" content="Κάτι παραπάνω από ένα απλό κούρεμα. Barber shop στη {{address.area}}, {{address.city}}: skin fade, ανδρικό κούρεμα {{prices.haircut.price}} € και γενειάδα. Κλείσε ώρα online.">
 {{> head}}
-  <meta property="og:title" content="Afra's Chop Shop">
+  <meta property="og:title" content="Afra's Chop Shop - Κουρείο, Λαμία">
   <meta property="og:description" content="Κάτι παραπάνω από ένα απλό κούρεμα">
 
   <link rel="preload" href="assets/video/hero-poster.webp" as="image" type="image/webp" fetchpriority="high">
@@ -17,13 +17,17 @@
   {
     "@context": "https://schema.org",
     "@type": "HairSalon",
+    "@id": "{{website.url}}#shop",
     "name": "Afra's Chop Shop",
     "url": "{{website.url}}",
-    "image": "{{shareImage.url}}",
+    "image": [
+      "{{shareImage.url}}",
+      "{{website.url}}assets/img/gallery/skin-fade-genia-01-900.webp"
+    ],
     "logo": "{{website.url}}assets/img/icon-512.png",
     "slogan": "Κάτι παραπάνω από ένα απλό κούρεμα",
     "founder": { "@type": "Person", "name": "Σάββας Αφράτογλου" },
-    "description": "Κουρείο στη Νέα Μαγνησία, Λαμία. Fades, tapers και περιποίηση γενειάδας.",
+    "description": "Κουρείο στη Νέα Μαγνησία, Λαμία. Ανδρικό κούρεμα, skin fade, taper και περιποίηση γενειάδας.",
     "telephone": "{{phone.international}}",
     "priceRange": "{{prices.min}}–{{prices.max}} €",
     "currenciesAccepted": "EUR",
@@ -35,6 +39,8 @@
       "postalCode": "{{address.postalCode}}",
       "addressCountry": "{{address.country}}"
     },
+    "hasMap": "{{links.mapJson}}",
+    "areaServed": { "@type": "City", "name": "{{address.city}}" },
     "openingHoursSpecification": [
 {{hours.jsonld}}
     ],
@@ -49,7 +55,7 @@
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Τιμές",
+      "name": "Υπηρεσίες και τιμές",
       "itemListElement": [
 {{prices.jsonld}}
       ]
@@ -77,9 +83,9 @@
       </div>
       <div class="wrap hero__grid">
         <div class="hero__content">
-          <p class="label hero__kicker">Νέα Μαγνησία, Λαμία</p>
+          <p class="label hero__kicker">Κουρείο · Νέα Μαγνησία, Λαμία</p>
           <h1 class="display hero__title">Κάτι παραπάνω από ένα απλό κούρεμα</h1>
-          <p class="hero__lead">Κλείνεις ώρα στο Setmore, κάθεσαι στην καρέκλα του Σάββα, φεύγεις φρέσκος. Κούρεμα {{prices.haircut.price}}&nbsp;€.</p>
+          <p class="hero__lead">Κλείνεις ώρα στο Setmore, κάθεσαι στην καρέκλα του Σάββα, φεύγεις φρέσκος. Ανδρικό κούρεμα {{prices.haircut.price}}&nbsp;€.</p>
           <div class="hero__actions">
             <a class="btn btn--book btn--block" href="{{links.booking}}" target="_blank" rel="noopener" data-hide-bar>Κλείσε ώρα<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden"> (ανοίγει σε νέα καρτέλα)</span></a>
             <a class="icon-link" href="tel:{{phone.tel}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Πάρε τηλέφωνο: {{phone}}</a>
@@ -99,6 +105,15 @@
           <li><a class="index-link" href="work.html"><span class="label index-link__no" aria-hidden="true">02</span><span class="display index-link__title">Δουλειά</span><span class="index-link__meta">Skin fades, tapers</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           <li><a class="index-link" href="visit.html"><span class="label index-link__no" aria-hidden="true">03</span><span class="display index-link__title">Επίσκεψη</span><span class="index-link__meta">{{address.street}}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- About: what and where, with links to the other pages -->
+    <section class="section section--about theme-charcoal" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 class="display about__title" id="about-title">Κουρείο στη {{address.area}}, {{address.city}}</h2>
+        <p class="intro">Το Afra's Chop Shop είναι στη {{address.street}}. Ο Σάββας κάνει ανδρικό κούρεμα, skin fade, taper και περιποίηση γενειάδας, με ραντεβού online.</p>
+        <p class="intro">Δες <a href="prices.html">τιμές για κούρεμα και γενειάδα</a>, <a href="work.html">φωτογραφίες από κουρέματα</a> και <a href="visit.html">πώς θα έρθεις</a>.</p>
       </div>
     </section>
 

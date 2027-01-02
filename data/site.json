@@ -4,10 +4,10 @@
   },
 
   "shareImage": {
-    "path": "assets/img/share.jpg",
-    "width": 859,
-    "height": 423,
-    "alt": "Ο χώρος του Afra's Chop Shop: δύο μαύρες καρέκλες κουρείου μπροστά σε φωτισμένους καθρέφτες"
+    "path": "assets/video/hero-poster.jpg",
+    "width": 1280,
+    "height": 720,
+    "alt": "Η φωτεινή επιγραφή «Stay Fresh» στον τοίχο του κουρείου"
   },
 
   "phone": "2231 602268",
@@ -40,6 +40,10 @@
     "haircut": { "name": "Κούρεμα",              "minutes": 30, "price": 9,  "description": "Skin fade ή taper, καθαρό γύρω γύρω." },
     "beard":   { "name": "Περιποίηση γενειάδας", "minutes": 15, "price": 5,  "description": "Σχήμα και καθαρές γραμμές στο γένι." },
     "combo":   { "name": "Κούρεμα + γενειάδα",   "minutes": 40, "price": 12, "description": "Μαλλί και γένι μαζί, σε ένα ραντεβού." }
+  },
+
+  "search": {
+    "googleVerification": ""
   },
 
   "analytics": {

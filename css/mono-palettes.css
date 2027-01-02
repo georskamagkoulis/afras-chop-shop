@@ -144,3 +144,7 @@ html[data-palette="e"] .menu__list li + li { border-color: var(--fg); }
 @media (min-width: 37.5em) { .slides { --per: 2; } }
 @media (min-width: 56.25em) { .slides { --per: 3; --gap: var(--space-6); } }
 @media (prefers-reduced-motion: no-preference) { .slides__track { scroll-behavior: smooth; } }
+
+/* ---------- Αρχική: «Κουρείο στη Νέα Μαγνησία, Λαμία» ---------- */
+.section--about { padding-top: 0; }
+.about__title { font-size: var(--step-3); }

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src {{csp.imgSrc}}; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src {{csp.imgSrc}}; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Τιμές | Afra's Chop Shop, Λαμία</title>
-  <meta name="description" content="Τιμές στο Afra's Chop Shop, {{address.city}}: κούρεμα {{prices.haircut.price}} €, περιποίηση γενειάδας {{prices.beard.price}} €, κούρεμα και γενειάδα {{prices.combo.price}} €. Κλείσε ώρα online στο Setmore.">
+  <title>Τιμές: κούρεμα και γενειάδα στη Λαμία | Afra's Chop Shop</title>
+  <meta name="description" content="Τιμές στο Afra's Chop Shop, {{address.city}}: ανδρικό κούρεμα {{prices.haircut.price}} €, περιποίηση γενειάδας {{prices.beard.price}} €, κούρεμα και γενειάδα {{prices.combo.price}} €. Κλείσε ώρα online στο Setmore.">
 {{> head}}
-  <meta property="og:title" content="Afra's Chop Shop">
-  <meta property="og:description" content="Κούρεμα {{prices.haircut.price}} €, γενειάδα {{prices.beard.price}} €, κούρεμα και γενειάδα {{prices.combo.price}} €. Κλείσε ώρα online στο Setmore.">
+  <meta property="og:title" content="Afra's Chop Shop - Κουρείο, Λαμία">
+  <meta property="og:description" content="Κάτι παραπάνω από ένα απλό κούρεμα">
 
 {{> assets}}
 </head>
@@ -21,6 +21,7 @@
       <div class="wrap">
         <p class="label hero__kicker">Τιμές</p>
         <h1 class="display page-head__title" id="prices-title">Τι κάνουμε, πόσο κάνει</h1>
+        <p class="intro">Ανδρικό κούρεμα και περιποίηση γενειάδας στη {{address.area}}, {{address.city}}. Δες και <a href="work.html">δουλειές από την καρέκλα μας</a>.</p>
       </div>
     </section>
 

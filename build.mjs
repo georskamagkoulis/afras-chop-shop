@@ -139,6 +139,10 @@ values['phone.international'] = site.phoneCountryCode + ' ' + site.phone;  // +3
 const a = site.address;
 values['address.mapsQuery'] = encodeURIComponent(a.street + ', ' + a.postalCode + ' ' + a.city);
 
+// The shop on Google Maps: the button on visit.html and "hasMap" in the JSON-LD.
+values['links.mapJson'] = 'https://www.google.com/maps/search/?api=1&query=' + values['address.mapsQuery'];
+values['links.map'] = escapeHtml(values['links.mapJson']);
+
 // The year in the footer (© 2027). It changes by itself, because the site is rebuilt every hour.
 values['year'] = TODAY.slice(0, 4);
 
@@ -158,6 +162,15 @@ values['asset.css'] = fingerprint('css/main.css');
 values['asset.paletteCss'] = fingerprint('css/mono-palettes.css');   // black and white colours, loaded after main.css
 values['asset.js'] = fingerprint('js/main.js');
 values['asset.hoursJs'] = fingerprint('js/hours.js');
+
+// Google Search Console: proves that the site is ours. Empty until search.googleVerification has the
+// code from Search Console ("HTML tag" method: only the part inside content="...").
+const googleCode = site.search.googleVerification;
+if (googleCode !== '' && !/^[\w-]+$/.test(googleCode)) {
+  fail(DATA_FILE + ': search.googleVerification should be only the code inside content="...", not the whole tag');
+}
+values['search.meta'] = googleCode === '' ? '' :
+  '\n  <meta name="google-site-verification" content="' + googleCode + '">';
 
 // Visitor statistics with GoatCounter (no cookies). Switched off while analytics.goatcounterCode is "".
 const gcCode = site.analytics.goatcounterCode;
@@ -333,7 +346,7 @@ for (const id of Object.keys(site.prices)) {
 
   // One offer in the JSON-LD.
   offersJson.push('        { "@type": "Offer", "price": "' + item.price + '", "priceCurrency": "EUR", '
-    + '"itemOffered": { "@type": "Service", "name": ' + JSON.stringify(item.name) + ' } }');
+    + '"itemOffered": { "@type": "Service", "name": ' + JSON.stringify(item.name) + ', "description": ' + JSON.stringify(item.description) + ' } }');
 }
 values['prices.min'] = String(lowest);
 values['prices.max'] = String(highest);
@@ -345,6 +358,8 @@ values['prices.jsonld'] = offersJson.join(',\n');
 // ---------------------------------------------------------------------------
 const pages = readdirSync('src').filter(file => file.endsWith('.html') || file.endsWith('.txt'));
 const MENU = ['index', 'prices', 'work', 'visit'];   // the pages in the menu
+// The pages under the home page, for the breadcrumb Google can show in place of the address.
+const BREADCRUMBS = { prices: 'Τιμές', work: 'Δουλειά', visit: 'Επίσκεψη', privacy: 'Απόρρητο' };
 const finished = {};   // file name -> finished text
 let missing = [];      // placeholders that had no value
 
@@ -365,6 +380,15 @@ for (const file of pages) {
   const pageValues = { ...values };   // a copy of the shared values
   const pageName = file.replace('.html', '');
   pageValues['page.url'] = site.website.url + (pageName === 'index' ? '' : file);
+  pageValues['breadcrumb.jsonld'] = !(pageName in BREADCRUMBS) ? '' :
+    '\n  <script type="application/ld+json">\n  ' + JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Αρχική', item: site.website.url },
+        { '@type': 'ListItem', position: 2, name: BREADCRUMBS[pageName], item: pageValues['page.url'] },
+      ],
+    }) + '\n  </script>';
   for (const name of MENU) {
     // Marks the current page in the menu, e.g. <a href="prices.html" aria-current="page">
     pageValues['nav.' + name] = (name === pageName) ? ' aria-current="page"' : '';
