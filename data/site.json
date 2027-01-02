@@ -4,10 +4,10 @@
   },
 
   "shareImage": {
-    "path": "assets/video/hero-poster.jpg",
-    "width": 1280,
-    "height": 720,
-    "alt": "Η φωτεινή επιγραφή «Stay Fresh» στον τοίχο του κουρείου"
+    "path": "assets/img/share.jpg",
+    "width": 859,
+    "height": 423,
+    "alt": "Ο χώρος του Afra's Chop Shop: δύο μαύρες καρέκλες κουρείου μπροστά σε φωτισμένους καθρέφτες"
   },
 
   "phone": "2231 602268",
