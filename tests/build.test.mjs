@@ -89,6 +89,44 @@ test('meta descriptions show the same hours as the table on visit.html', () => {
   }
 });
 
+test('SEO: every page has its own title and description, one h1, a canonical and valid JSON-LD', () => {
+  const result = build(realData);
+  const titles = new Set();
+  const descriptions = new Set();
+  const pages = PAGES.filter(f => f !== '404.html');
+  for (const file of pages) {
+    const html = result.read(file);
+    const one = regex => {
+      const found = [...html.matchAll(regex)];
+      assert.equal(found.length, 1, file + ' should have exactly one ' + regex);
+      return found[0][1];
+    };
+    const title = one(/<title>(.*?)<\/title>/g).replace('&amp;', '&');
+    assert.ok(title.length <= 65, file + ': the title has ' + title.length + ' characters');
+    titles.add(title);
+    const description = one(/<meta name="description" content="(.*?)">/g);
+    assert.ok(description.length >= 70 && description.length <= 170, file + ': the description has ' + description.length);
+    descriptions.add(description);
+    one(/<h1[ >](.*?)<\/h1>/g);
+    const url = realData.website.url + (file === 'index.html' ? '' : file);
+    assert.equal(one(/<link rel="canonical" href="(.*?)">/g), url);
+    assert.equal(one(/<meta property="og:url" content="(.*?)">/g), url);
+    assert.doesNotMatch(html, /noindex/, file);
+    const type = file === 'index.html' ? 'HairSalon' : 'BreadcrumbList';
+    assert.equal(jsonLd(html)['@type'], type, file);
+  }
+  assert.equal(titles.size, pages.length, 'two pages have the same title');
+  assert.equal(descriptions.size, pages.length, 'two pages have the same description');
+  assert.match(result.read('404.html'), /<meta name="robots" content="noindex">/);
+});
+
+test('the Search Console code adds the verification tag; a whole pasted tag stops the build', () => {
+  const withCode = googleVerification => build({ ...realData, search: { googleVerification } });
+  assert.doesNotMatch(build({ ...realData, search: { googleVerification: '' } }).read('index.html'), /google-site-verification/);
+  assert.match(withCode('abc_DEF-123').read('index.html'), /<meta name="google-site-verification" content="abc_DEF-123">/);
+  assert.equal(withCode('<meta name="google-site-verification" content="abc">').ok, false);
+});
+
 test('sitemap and robots use the website address and leave out the 404 page', () => {
   const result = build(realData);
   const sitemap = result.read('sitemap.xml');
@@ -147,6 +185,9 @@ test('work.html: every slide photo exists and has alt text, and both arrows are 
   const photos = [...html.matchAll(/<img class="photo slide__img" src="([^"]+)"[^>]* alt="([^"]*)"/g)];
   assert.equal(photos.length, html.split('<li class="slide">').length - 1);
   assert.ok(photos.length > 1);
+  for (const [, file] of html.matchAll(/(assets\/img\/gallery\/[\w-]+\.webp) \d+w/g)) {
+    assert.ok(readFileSync(join(ROOT, file)).length > 0);   // the smaller sizes in srcset
+  }
   for (const [, src, alt] of photos) {
     assert.ok(readFileSync(join(ROOT, src)).length > 0);
     assert.ok(alt, src + ' has no alt text');

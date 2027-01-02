@@ -62,7 +62,7 @@ live site keeps the previous version (GitHub emails you about the failed run).
 ## How the files fit together
 
 - `data/site.json`: the single source of truth (hours, holidays, prices, rating, phone, address,
-  links, website URL and the image shown when the site is shared).
+  links, website URL, Search Console code and the image shown when the site is shared).
 - `src/*.html`: one template per page. Values appear as `{{placeholders}}`, e.g. `{{rating.count}}`,
   `{{phone}}`, `{{hours.summary}}`. `src/robots.txt` is a template too.
 - `src/partials/*.html`: pieces shared by every page, pasted in with `{{> name}}`:
@@ -92,6 +92,18 @@ every deploy: if a test fails, nothing is published.
 The home page and «Επίσκεψη» show "Ανοιχτά · κλείνει στις 14:00" or "Κλειστά · ανοίγει αύριο στις
 09:00". It is worked out in the visitor's browser (`js/hours.js`, Greek time) from the hours and
 holidays in `data/site.json`, so it is always current.
+
+## Google Search Console
+
+1. In search.google.com/search-console add a property of type **URL prefix** with the address of the site.
+2. Choose the **HTML tag** method and copy only the code inside `content="..."`.
+3. Put it in `data/site.json`: `"search": { "googleVerification": "..." }`, push, wait for the deploy, press Verify.
+4. Under **Sitemaps** submit `sitemap.xml`.
+
+While the site lives in a sub-folder of github.io, Google does not read our `robots.txt` (it only looks at
+the root of a domain), so it cannot find the sitemap by itself: step 4 matters. With an own domain it can.
+
+Photos in `assets/img/gallery/` exist in two widths, `name-480.webp` and `name-900.webp`.
 
 ## Visitor statistics (optional)
 
